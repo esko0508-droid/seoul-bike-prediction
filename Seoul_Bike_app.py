@@ -65,7 +65,6 @@ def feature_2_congestion():
     data = get_user_input()
     predicted = predict_demand(data)
 
-    # 실제 데이터 분포(사분위수) 기반 혼잡도 등급 분류
     if predicted < 300:
         grade = "여유"
         desc = "대여소에 자전거가 충분할 가능성이 높습니다."
@@ -78,49 +77,3 @@ def feature_2_congestion():
     else:
         grade = "매우 혼잡"
         desc = "피크 시간대입니다. 앱에서 잔여 자전거를 미리 확인하고 이동하세요."
-
-    # 기상 조건 기반 안전/추천 안내
-    warnings = []
-    if data["Rainfall(mm)"] > 0:
-        warnings.append("비가 내리고 있어 노면이 미끄럽습니다. 대중교통 이용을 권장합니다.")
-    if data["Snowfall (cm)"] > 0:
-        warnings.append("눈이 쌓여 있어 안전사고 위험이 높습니다. 탑승을 자제하세요.")
-    if data["Temperature(°C)"] <= 0:
-        warnings.append("영하권 날씨입니다. 방한 장갑과 보온 장비를 챙기세요.")
-    elif data["Temperature(°C)"] >= 30:
-        warnings.append("폭염 주의: 수분 섭취에 유의하세요.")
-
-    print("\n--- 진단 결과 ---")
-    print(f"예상 대여량 : 약 {predicted:,}대")
-    print(f"혼잡도 등급 : [{grade}] - {desc}")
-    if warnings:
-        print("안전 안내   :")
-        for w in warnings:
-            print(f"  * {w}")
-    else:
-        print("안전 안내   : 자전거 타기에 쾌적한 날씨입니다!")
-
-
-def main():
-    while True:
-        print("\n========================================")
-        print("   서울시 따릉이 수요 예측 서비스 (CLI)  ")
-        print("========================================")
-        print("1. 시간대·날씨별 예상 대여량 조회")
-        print("2. 대여 혼잡도 및 이용 추천 등급 진단")
-        print("0. 종료")
-
-        choice = input("\n메뉴 선택: ").strip()
-        if choice == "1":
-            feature_1_predict()
-        elif choice == "2":
-            feature_2_congestion()
-        elif choice == "0":
-            print("프로그램을 종료합니다.")
-            break
-        else:
-            print("올바른 번호를 입력해 주세요.")
-
-
-if __name__ == "__main__":
-    main()
